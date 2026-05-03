@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopWave — Modern Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">Shop<span>Wave</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search products..." oninput="filterProducts()" />
+        <span class="search-icon">🔍</span>
+      </div>
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()" id="hamburger">☰</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <p class="hero-eyebrow">New Collection 2025</p>
+      <h1>Find Your <br/><span class="highlight">Perfect Style</span></h1>
+      <p class="hero-sub">Explore curated products crafted for modern living. Quality. Design. Value.</p>
+      <a href="#products" class="btn-primary">Shop Now →</a>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card floating">
+        <div class="hero-badge">🔥 Trending</div>
+        <div class="hero-img-placeholder">
+          <span class="big-emoji">🛍️</span>
+        </div>
+        <p>New Arrivals</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="category-grid">
+      <div class="cat-card" onclick="filterByCategory('electronics')">
+        <span>📱</span>
+        <p>Electronics</p>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('fashion')">
+        <span>👗</span>
+        <p>Fashion</p>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('home')">
+        <span>🛋️</span>
+        <p>Home & Living</p>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('beauty')">
+        <span>💄</span>
+        <p>Beauty</p>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('all')">
+        <span>✨</span>
+        <p>All Products</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products-section" id="products">
+    <div class="products-header">
+      <h2 class="section-title">Our Products</h2>
+      <div class="sort-bar">
+        <label>Sort by:</label>
+        <select id="sortSelect" onchange="sortProducts()">
+          <option value="default">Default</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Best Rated</option>
+        </select>
+      </div>
+    </div>
+    <div class="product-grid" id="productGrid">
+      <!-- Products injected by JS -->
+    </div>
+    <p class="no-results" id="noResults" style="display:none;">No products found. Try a different search!</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-inner">
+      <div class="about-text">
+        <h2>Why Choose <span>ShopWave?</span></h2>
+        <p>We believe shopping should be simple, joyful, and trustworthy. ShopWave brings you hand-picked products at honest prices — with fast delivery and hassle-free returns.</p>
+        <div class="stats-row">
+          <div class="stat"><h3>10K+</h3><p>Happy Customers</p></div>
+          <div class="stat"><h3>500+</h3><p>Products</p></div>
+          <div class="stat"><h3>4.9★</h3><p>Avg Rating</p></div>
+        </div>
+      </div>
+      <div class="about-features">
+        <div class="feature-card"><span>🚚</span><p>Free Shipping over ₹999</p></div>
+        <div class="feature-card"><span>🔄</span><p>Easy 7-Day Returns</p></div>
+        <div class="feature-card"><span>🔒</span><p>Secure Payments</p></div>
+        <div class="feature-card"><span>🎁</span><p>Gift Wrapping Available</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <h2 class="section-title">Get In Touch</h2>
+    <form class="contact-form" onsubmit="submitForm(event)">
+      <div class="form-row">
+        <input type="text" id="fname" placeholder="Your Name" required />
+        <input type="email" id="femail" placeholder="Your Email" required />
+      </div>
+      <textarea id="fmessage" placeholder="Your Message..." rows="5" required></textarea>
+      <button type="submit" class="btn-primary">Send Message ✉️</button>
+      <p class="form-success" id="formSuccess"></p>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Shop<span>Wave</span></h3>
+        <p>Your modern shopping destination.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Shipping Policy</a>
+        <a href="#">Returns</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ShopWave. Built with ❤️ as a Web Dev Capstone Project.</p>
+    </div>
+  </footer>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Your Cart 🛒</h3>
+      <button onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-cart">Your cart is empty!</p>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <p>Total: <strong id="cartTotal">₹0</strong></p>
+      <button class="btn-primary" onclick="checkout()">Checkout →</button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+  <div class="product-modal" id="productModal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
